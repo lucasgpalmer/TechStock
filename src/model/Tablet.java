@@ -3,7 +3,7 @@ package model;
 public class Tablet extends Producto {
 
     // CONSTANTES ESTÁTICAS
-    private static final int MAX_CHAR_SO = 60;
+    private static final int MAX_CHAR_SO = 30;
     private static final int MIN_RAM = 2;
     private static final int MAX_RAM = 24;
     private static final double MIN_PANTALLA = 7.0;

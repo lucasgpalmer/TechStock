@@ -1,6 +1,6 @@
 package model;
 
-public class Producto {
+public abstract class Producto {
 
     // CONTANTES STATICAS
     private static final int MAX_CHAR_NOMBRE = 50;
@@ -85,7 +85,7 @@ public class Producto {
         validarPositivo(cantidad);
         long nuevoStock = (long) stock + cantidad;
         if (nuevoStock > Integer.MAX_VALUE) {
-            throw new IllegalArgumentException("Limite maximo sobrepasado.");
+            throw new IllegalArgumentException("Límite máximo de stock sobrepasado.");
         }
         stock = (int) nuevoStock;
     }
@@ -100,7 +100,7 @@ public class Producto {
     }
 
     public double calcularValorInventario() {
-        return stock * precio;
+        return stock * precio; // posible error al infinito
     }
 
     public void actualizarPrecio(double nuevoPrecio) {
