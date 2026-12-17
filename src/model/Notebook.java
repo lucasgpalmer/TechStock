@@ -2,7 +2,7 @@ package model;
 
 import java.util.Objects;
 
-public class Notebook extends Producto {
+public class Notebook extends Producto implements Garantizable {
 
     // CONTANTES STATICAS
     private static final int MAX_CHAR_PROCESADOR = 60;
@@ -12,7 +12,11 @@ public class Notebook extends Producto {
     private static final double MAX_PANTALLA = 18.0;
     private static final int MIN_ALMACENAMIENTO = 64;
     private static final int MAX_ALMACENAMIENTO = 8192;
-    
+
+    private static final int MESES_GARANTIA_BASE = 12;
+    private static final int MESES_GARANTIA_ADICIONALES = 6;
+    private static final int RAM_MINIMA_GARANTIA = 32;
+
     // ATRIBUTOS
     private final String procesador;
     private final int ram;
@@ -20,6 +24,7 @@ public class Notebook extends Producto {
     private final double tamanioPantalla;
     private final int almacenamiento;
 
+    // CONSTRUCTOR
     public Notebook(String nombre, String descripcion, String marca, int stock, double precio, String procesador, int ram, TipoRAM tipoRAM, double tamanioPantalla, int almacenamiento) {
         super(nombre, descripcion, marca, stock, precio);
         validarAtributosNotebook(procesador, ram, tipoRAM, tamanioPantalla, almacenamiento);
@@ -55,6 +60,11 @@ public class Notebook extends Producto {
 
     private static void validarAlmacenamiento(int almacenamiento) {
         validarRango(almacenamiento, MIN_ALMACENAMIENTO, MAX_ALMACENAMIENTO, "almacenamiento", "GB");
+    }
+
+    @Override
+    public int obtenerMesesGarantia() {
+        return calcularGarantia(MESES_GARANTIA_BASE, MESES_GARANTIA_ADICIONALES, ram >= RAM_MINIMA_GARANTIA);
     }
 
 }

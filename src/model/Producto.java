@@ -15,7 +15,8 @@ public abstract class Producto {
     private final String marca;
     private int stock;
     private double precio;
-
+    
+    // CONSTRUCTOR
     public Producto(String nombre, String descripcion, String marca, int stock, double precio) {
         validarAtributos(nombre, descripcion, marca, stock, precio);
         this.id = siguienteId++;

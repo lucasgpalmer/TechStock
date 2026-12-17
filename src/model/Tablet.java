@@ -1,6 +1,6 @@
 package model;
 
-public class Tablet extends Producto {
+public class Tablet extends Producto implements Garantizable {
 
     // CONSTANTES ESTÁTICAS
     private static final int MAX_CHAR_SO = 30;
@@ -11,6 +11,10 @@ public class Tablet extends Producto {
     private static final int MIN_ALMACENAMIENTO = 16;
     private static final int MAX_ALMACENAMIENTO = 2048;
 
+    private static final int MESES_GARANTIA_BASE = 6;
+    private static final int MESES_GARANTIA_ADICIONALES = 6;
+    private static final double PULGADAS_MINIMA_GARANTIA = 12.0;
+
     // ATRIBUTOS
     private final String sistemaOperativo;
     private final int ram;
@@ -18,6 +22,7 @@ public class Tablet extends Producto {
     private final int almacenamiento;
     private final boolean tieneLapiz;
 
+    // CONSTRUCTORES
     public Tablet(String nombre, String descripcion, String marca, int stock, double precio, String sistemaOperativo, int ram, double tamanioPantalla, int almacenamiento, boolean tieneLapiz) {
         super(nombre, descripcion, marca, stock, precio);
         validarAtributosTablet(sistemaOperativo, ram, tamanioPantalla, almacenamiento);
@@ -26,6 +31,10 @@ public class Tablet extends Producto {
         this.tamanioPantalla = tamanioPantalla;
         this.almacenamiento = almacenamiento;
         this.tieneLapiz = tieneLapiz;
+    }
+
+    public Tablet(String nombre, String descripcion, String marca, int stock, double precio, String sistemaOperativo, int ram, double tamanioPantalla, int almacenamiento) {
+        this(nombre, descripcion, marca, stock, precio, sistemaOperativo, ram, tamanioPantalla, almacenamiento, false);
     }
 
     // VALIDACIONES
@@ -52,6 +61,11 @@ public class Tablet extends Producto {
 
     private static void validarAlmacenamiento(int almacenamiento) {
         validarRango(almacenamiento, MIN_ALMACENAMIENTO, MAX_ALMACENAMIENTO, "Almacenamiento", "GB");
+    }
+
+    @Override
+    public int obtenerMesesGarantia() {
+        return calcularGarantia(MESES_GARANTIA_BASE, MESES_GARANTIA_ADICIONALES, tamanioPantalla >= PULGADAS_MINIMA_GARANTIA);
     }
 
 }
