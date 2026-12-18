@@ -1,5 +1,7 @@
 package model;
 
+import java.util.Objects;
+
 public abstract class Producto {
 
     // CONTANTES STATICAS
@@ -123,5 +125,24 @@ public abstract class Producto {
         validarPorcentaje(porcentaje);
         precio -= precio * porcentaje / 100;
     }
+    
+    // IGUALDAD
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        return obj instanceof Producto p && id == p.id;
+    }
+    
+    
 
 }
