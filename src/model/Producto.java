@@ -2,7 +2,7 @@ package model;
 
 import java.util.Objects;
 
-public abstract class Producto {
+public abstract class Producto implements Comparable<Producto>{
 
     // CONTANTES STATICAS
     private static final int MAX_CHAR_NOMBRE = 50;
@@ -17,7 +17,7 @@ public abstract class Producto {
     private final String marca;
     private int stock;
     private double precio;
-    
+
     // CONSTRUCTOR
     public Producto(String nombre, String descripcion, String marca, int stock, double precio) {
         validarAtributos(nombre, descripcion, marca, stock, precio);
@@ -47,9 +47,7 @@ public abstract class Producto {
 
     protected static void validarRango(int valor, int minimo, int maximo, String campo, String unidad) {
         if (valor < minimo || valor > maximo) {
-            throw new IllegalArgumentException(
-                    "El valor de " + campo + " debe estar entre " + minimo + " y " + maximo + " " + unidad + "."
-            );
+            throw new IllegalArgumentException("El valor de " + campo + " debe estar entre " + minimo + " y " + maximo + " " + unidad + ".");
         }
     }
 
@@ -125,7 +123,7 @@ public abstract class Producto {
         validarPorcentaje(porcentaje);
         precio -= precio * porcentaje / 100;
     }
-    
+
     // IGUALDAD
     @Override
     public int hashCode() {
@@ -143,6 +141,36 @@ public abstract class Producto {
         return obj instanceof Producto p && id == p.id;
     }
     
+    // GETTERS
+
+    public int getId() {
+        return id;
+    }
+
+    public double getPrecio() {
+        return precio;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public String getMarca() {
+        return marca;
+    }
+
+    public int getStock() {
+        return stock;
+    }        
+    
+    // ORDENAMIENTO
+    @Override
+    public int compareTo(Producto o) {
+        Objects.requireNonNull(o, "El producto a comparar no puede ser null");
+        return Integer.compare(id, o.id);
+    }
+    
+   
     
 
 }

@@ -8,7 +8,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 import model.Producto;
 
-public class Inventario implements Crud<Producto, Integer> {
+public class Inventario implements Crud<Producto, Integer>, Iterable<Producto> {
 
     private final List<Producto> lista = new ArrayList<>();
 
@@ -58,6 +58,11 @@ public class Inventario implements Crud<Producto, Integer> {
             }
         }
         throw new NoSuchElementException("No existe un producto con ID: " + id);
+    }
+
+    @Override
+    public Iterator<Producto> iterator() {
+        return new IteradorInventario(lista);
     }
 }
 
