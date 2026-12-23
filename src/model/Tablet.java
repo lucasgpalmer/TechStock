@@ -68,4 +68,13 @@ public class Tablet extends Producto implements Garantizable {
         return calcularGarantia(MESES_GARANTIA_BASE, MESES_GARANTIA_ADICIONALES, tamanioPantalla >= PULGADAS_MINIMA_GARANTIA);
     }
 
+    // ToString
+
+    @Override
+    public String toString() {
+        return super.toString() + "sistemaOperativo=" + sistemaOperativo + ", ram=" + ram + ", tamanioPantalla=" + tamanioPantalla + ", almacenamiento=" + almacenamiento + ", tieneLapiz=" + tieneLapiz + '.';
+    }
+    
+    
+    
 }

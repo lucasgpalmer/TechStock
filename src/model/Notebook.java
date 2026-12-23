@@ -67,4 +67,12 @@ public class Notebook extends Producto implements Garantizable {
         return calcularGarantia(MESES_GARANTIA_BASE, MESES_GARANTIA_ADICIONALES, ram >= RAM_MINIMA_GARANTIA);
     }
 
+    // ToString
+    @Override
+    public String toString() {
+        return super.toString() + "procesador=" + procesador + ", ram=" + ram + ", tipoRAM=" + tipoRAM + ", tamanioPantalla=" + tamanioPantalla + ", almacenamiento=" + almacenamiento + '.';
+    }
+    
+    
+    
 }

@@ -69,4 +69,13 @@ public class Celular extends Producto implements Garantizable {
         return calcularGarantia(MESES_GARANTIA_BASE, MESES_GARANTIA_ADICIONALES, almacenamiento >= ALMACENAMIENTO_MINIMO_GARANTIA);
     }
 
+    // ToString
+    @Override
+    public String toString() {
+        return super.toString() + "sistemaOperativo=" + sistemaOperativo + ", ram=" + ram + ", almacenamiento=" + almacenamiento + ", camaraPrincipal=" + camaraPrincipal + ", bateria=" + bateria + '.';
+    }
+    
+    
+    
+    
 }

@@ -93,4 +93,34 @@ public class Inventario implements Crud<Producto, Integer>, Iterable<Producto> {
         lista.addAll(productos);
     }
 
+    // MODIFICACION DE INVENTARIO
+    public void modificarTodos(Consumer<? super Producto> modificacion, Predicate<? super Producto> validacion) {
+        Objects.requireNonNull(validacion);
+        Objects.requireNonNull(modificacion);
+        for (Producto p : lista) {
+            if (!validacion.test(p)) {
+                throw new IllegalArgumentException("El producto " + p.getNombre() + " con id: " + p.getId() + ", no cumple con la validacion.");
+            }
+        }
+        for (Producto p : lista) {
+            modificacion.accept(p);
+        }
+    }
+
+    public void modificarSi(Predicate<? super Producto> condicion, Consumer<? super Producto> modificacion, Predicate<? super Producto> validacion) {
+        Objects.requireNonNull(condicion);
+        Objects.requireNonNull(modificacion);
+        Objects.requireNonNull(validacion);
+        for (Producto p : lista) {
+            if (condicion.test(p) && !validacion.test(p)) {
+                throw new IllegalArgumentException("El producto " + p.getNombre() + " con id: " + p.getId() + ", no cumple con la validacion.");
+            }
+        }
+        for (Producto p : lista) {
+            if (condicion.test(p)) {
+                modificacion.accept(p);
+            }
+        }
+    }
+
 }

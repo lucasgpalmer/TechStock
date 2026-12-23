@@ -171,10 +171,9 @@ public abstract class Producto implements Comparable<Producto>{
     }
     
     // ToString
-
     @Override
     public String toString() {
-        return getClass().getSimpleName() + "id=" + id + ", nombre=" + nombre + ", descripcion=" + descripcion + ", marca=" + marca + ", stock=" + stock + ", precio=" + precio + '}';
+        return getClass().getSimpleName() + ": id=" + id + ", nombre=" + nombre + ", descripcion=" + descripcion + ", marca=" + marca + ", stock=" + stock + ", precio=" + precio + ", ";
     }
     
     
